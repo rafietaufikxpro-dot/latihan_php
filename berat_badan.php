@@ -1,6 +1,6 @@
 <!-- php -->
  <?php
- $hasil = null;
+ c
  $angka1 = '';
  $angka2 = '';
  //mengecek apakah form telah disubmit
@@ -36,7 +36,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   </head>
   <body class="">
     <div class="container bg-light min-vh-100 d-flex justify-content-center align-items-center">
-        <div class="kalkulator  text-center p-5 mt-5 rounded-3 card shadow w-50">
+        <div class="kalkulator  text-center p-5 mt-5 rounded-3 card shadow">
             <h2>Kalkulator</h2>
             <form method="POST">
                 <div>
