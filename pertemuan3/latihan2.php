@@ -1,10 +1,13 @@
 <?php
 $total_seluruh = 0;
-function ambilinput($name)
-{
-    $ambil_all =$_POST[$name];
-    return $ambil_all;
+$hasil_nilai = "";
+$nilai_input = "";
+
+// function untuk ambil input
+function ambilinput($key){
+    return isset($_POST[$key]) ? $_POST[$key] : "";
 }
+
 // olah nilai
 function hitungnilai($nilai){
     if ($nilai >= 75) {
@@ -14,8 +17,11 @@ function hitungnilai($nilai){
     }
 }
 if($_SERVER["REQUEST_METHOD"] == "POST") {
-   $hasil_nilai = hitungnilai(ambilinput('nilai'));
-    $total_seluruh = $hasil_nilai;
+    $nilai_input = ambilinput('nilai');
+    if ($nilai_input !== "") {
+        $hasil_nilai = hitungnilai($nilai_input);
+        $total_seluruh = 1;
+    }
 }
 
 ?>
@@ -56,7 +62,9 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
                 if ($total_seluruh !== 0):
                 ?>
                 <div class="card-footer">
-                   <p>hasil nilai:  <?php  ambilinput('nilai'); ?> = <?= $hasil_nilai; ?></p>
+                    <h5>selamat</h5>
+                   <p>hasil nilai: <?= $nilai_input; ?> = <?= $hasil_nilai; ?>
+                </p>
                 </div>
                 <?php endif; ?>
                 

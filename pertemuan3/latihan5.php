@@ -1,4 +1,6 @@
 <?php
+$gaji= 0;
+$tunjangan = 0;
 $total_seluruh = 0;
 function gajikaryawan($gaji, $tunjangan){
     return $gaji + $tunjangan;
@@ -14,7 +16,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
 
 
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -49,8 +51,11 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
                     
                 </form>
              
-                <div class="card-footer">
-                   <p>gajikaryawan: Rp <?php  number_format($total_seluruh, 0, ',', '.'); ?></p>
+                <div class="alert alert-info mt-3">
+                <?php if ($total_seluruh > 0): ?>
+                    <strong>hasil gaji karyawan</strong>
+                   <p>gajikaryawan: Rp <?php echo number_format($total_seluruh, 0, ',', '.'); ?></p>
+                <?php endif; ?>
                 </div>
                
         </div>
